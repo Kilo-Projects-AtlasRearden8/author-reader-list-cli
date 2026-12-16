@@ -1,0 +1,6 @@
+Problem: Indie authors building their first reader email list have no lightweight local-first tool. A concrete example: Dylan Asdale is finishing "The Massive AI Manual" and needs to collect reader names, emails, genre interests, and contact dates from events and DMs without paying for Mailchimp/ConvertKit or wrestling with spreadsheets that duplicate entries and lack deduplication.
+Who: Indie authors and small creators (e.g., self-published KDP authors) who want to own their reader contact data locally instead of in a paid newsletter service.
+Today: They use paid newsletter services (monthly fees, data locked in a vendor cloud) or spreadsheets (manual duplicate checks, no dedup logic, easy to corrupt). Both hurt: recurring cost for a tiny list, and spreadsheet errors cause readers to be emailed twice or missed entirely.
+Alternatives: Mailchimp - full-featured email marketing but costs money once the list grows, requires internet, and stores reader data on third-party servers. Google Sheets - free and familiar but has no built-in dedup, no export structure, and no CLI workflow for quick entry.
+Why this wins: A tiny Python CLI keeps everything in local JSON, deduplicates by email automatically, exports CSV for import anywhere, costs nothing, and works offline - exactly the no-frills tool an indie author with a small list actually needs.
+VERDICT: BUILD
