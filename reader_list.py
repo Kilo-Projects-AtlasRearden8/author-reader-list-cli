@@ -12,6 +12,14 @@ from typing import List
 DEFAULT_STORAGE = "readers.json"
 
 
+def is_valid_email(email: str) -> bool:
+    email = email.strip()
+    if not email or "@" not in email:
+        return False
+    local, _, domain = email.partition("@")
+    return bool(local) and bool(domain) and "." in domain
+
+
 @dataclass
 class Reader:
     name: str
@@ -58,8 +66,11 @@ class ReaderList:
 def load(path: str) -> ReaderList:
     if not os.path.exists(path):
         return ReaderList()
-    with open(path, "r", encoding="utf-8") as handle:
-        data = json.load(handle)
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (json.JSONDecodeError, ValueError):
+        return ReaderList()
     return ReaderList.from_dict(data)
 
 
@@ -79,6 +90,9 @@ def export_csv(path: str, reader_list: ReaderList) -> None:
 
 
 def cmd_add(args: argparse.Namespace) -> int:
+    if not is_valid_email(args.email):
+        print(f"Invalid email: {args.email}")
+        return 1
     reader_list = load(args.storage)
     reader = Reader(
         name=args.name,

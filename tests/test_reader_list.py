@@ -1,8 +1,16 @@
-import json
 import os
 import tempfile
 
-from reader_list import Reader, ReaderList, cmd_add, cmd_export, cmd_list, load, save
+from reader_list import (
+    Reader,
+    ReaderList,
+    cmd_add,
+    cmd_export,
+    cmd_list,
+    is_valid_email,
+    load,
+    save,
+)
 
 
 def _tmp_storage():
@@ -116,3 +124,35 @@ def test_list_outputs_readers(capsys):
         assert "finn@example.com" in captured.out
     finally:
         os.unlink(path)
+
+
+def test_is_valid_email():
+    assert is_valid_email("ada@example.com")
+    assert is_valid_email("Ada.Name@Example.Co")
+    assert not is_valid_email("")
+    assert not is_valid_email("not-an-email")
+    assert not is_valid_email("@example.com")
+    assert not is_valid_email("ada@")
+    assert not is_valid_email("ada@example")
+
+
+def test_cmd_add_rejects_invalid_email(capsys):
+    path = _tmp_storage()
+    try:
+        import argparse
+
+        args = argparse.Namespace(
+            storage=path,
+            name="Bad",
+            email="not-an-email",
+            genre="",
+            contact_date="",
+        )
+        code = cmd_add(args)
+        captured = capsys.readouterr()
+        assert code == 1
+        assert "Invalid email" in captured.out
+        assert len(load(path).readers) == 0
+    finally:
+        if os.path.exists(path):
+            os.unlink(path)
